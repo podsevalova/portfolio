@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Анастасия Подсевалова — Шеф-редактор</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Manrope:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#20201f;
+    --bg-section:#272725;
+    --card:#2c2b28;
+    --tag-bg:#35302a;
+    --accent:#e5ac80;
+    --copper:#716454;
+    --text:#ffffff;
+    --dark:#1d1d1f;
+    --light:#f6f0e6;
+    --container:1120px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter','Segoe UI',system-ui,-apple-system,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+
+  .container{
+    max-width:var(--container);
+    margin:0 auto;
+  }
+  section{padding:48px 0}
+  .divider{
+    max-width:var(--container);
+    height:1px;
+    background:var(--copper);
+    margin:0 auto;
+  }
+
+  /* ---------- Header ---------- */
+  .header{padding:80px 0 43px}
+  .hero{
+    display:flex;
+    gap:60px;
+    align-items:flex-start;
+  }
+  .hero-intro{
+    flex:1 1 400px;
+    display:flex;
+    flex-direction:column;
+    gap:40px;
+    padding-top:40px;
+  }
+  .hero-heading-group{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+  }
+  h1{
+    font-family:'Manrope','Inter',sans-serif;
+    font-size:60px;
+    font-weight:700;
+    line-height:65px;
+    letter-spacing:-1.2px;
+    color:var(--accent);
+    max-width:660px;
+  }
+  .hero-subtitle{
+    font-size:32px;
+    line-height:36px;
+    color:var(--text);
+    max-width:770px;
+  }
+  .hero-lead{
+    font-size:20px;
+    line-height:24px;
+    color:var(--text);
+    max-width:640px;
+  }
+  .hero-photo{
+    flex:0 0 410px;
+    position:relative;
+  }
+  .hero-photo img{
+    width:410px;
+    height:504px;
+    object-fit:cover;
+    border-radius:20px;
+  }
+
+  /* ---------- Cases ---------- */
+  .case{display:flex;flex-direction:column;gap:80px}
+  .case-top{
+    display:flex;
+    flex-direction:row;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:24px;
+  }
+  .case-essence{
+    order:0;
+    flex:1 1 auto;
+    min-width:0;
+  }
+  .case-logo{
+    order:1;
+    flex:0 0 auto;
+    display:flex;
+    align-items:flex-start;
+    margin-left:auto;
+  }
+  .case-logo img{width:auto}
+  .chip-foxford{height:48px}
+  .chip-practicum{height:48px}
+  .chip-lifehacker{height:48px}
+  .case-essence{
+    font-size:32px;
+    line-height:36px;
+    color:var(--text);
+    max-width:840px;
+  }
+  .case-body{
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px;
+  }
+  .case-card{
+    flex:1 1 400px;
+    border:1px solid var(--copper);
+    border-radius:12px;
+    padding:10px 0 0;
+  }
+  .case-card-inner{
+    padding:24px 32px 32px;
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+  }
+  .case-card h3{
+    font-size:24px;
+    line-height:28px;
+    font-weight:700;
+    letter-spacing:-0.048px;
+    color:var(--accent);
+  }
+  .case-card p{
+    font-size:20px;
+    line-height:24px;
+    color:var(--text);
+  }
+
+  /* ---------- Skills ---------- */
+  .bg-section{background:var(--bg-section)}
+  .section-title{
+    font-family:'Manrope','Inter',sans-serif;
+    font-size:50px;
+    font-weight:700;
+    line-height:60px;
+    letter-spacing:-1px;
+    color:var(--accent);
+    margin-bottom:60px;
+  }
+  .cards{
+    display:flex;
+    flex-direction:column;
+    gap:24px;
+  }
+  .cards-row{
+    display:flex;
+    gap:19px;
+    flex-wrap:wrap;
+    width:100%;
+  }
+  .card{
+    flex:1 1 300px;
+    max-width:360px;
+    background:var(--card);
+    border:1px solid var(--copper);
+    border-radius:12px;
+    padding:10px 10px 0;
+  }
+  .card-inner{
+    padding:0 0 32px;
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+  }
+  .card h3{
+    font-size:24px;
+    line-height:28px;
+    font-weight:700;
+    letter-spacing:-0.048px;
+    color:var(--accent);
+  }
+  .card ul{
+    list-style:none;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+  }
+  .card li{
+    font-size:20px;
+    line-height:24px;
+    color:var(--text);
+    padding-left:18px;
+    position:relative;
+  }
+  .card li::before{
+    content:'';
+    position:absolute;
+    left:0;top:9px;
+    width:6px;height:6px;
+    border-radius:50%;
+    background:var(--accent);
+  }
+
+  /* ---------- Tags ---------- */
+  .cards-tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px;
+  }
+  .tag{
+    background:var(--tag-bg);
+    color:var(--accent);
+    border-radius:24px;
+    padding:4px 12px;
+    font-size:24px;
+    line-height:28px;
+    font-weight:700;
+    letter-spacing:-0.048px;
+  }
+
+  /* ---------- Education ---------- */
+  .education-flex{
+    display:flex;
+    gap:30px;
+    flex-wrap:wrap;
+    align-items:flex-start;
+  }
+  .education-text{
+    flex:1 1 500px;
+    display:flex;
+    flex-direction:column;
+    gap:24px;
+    font-size:20px;
+    line-height:24px;
+    color:var(--text);
+    max-width:549px;
+  }
+  .certificates{
+    flex:1 1 500px;
+  }
+  .certificates img{
+    width:543px;
+    max-width:100%;
+    height:auto;
+  }
+
+  /* ---------- Personal ---------- */
+  .personal{display:flex;flex-direction:column;gap:60px}
+  .personal .section-title{margin-bottom:0}
+  .personal-top{
+    display:flex;
+    flex-direction:column;
+    gap:40px;
+  }
+  .personal-heading-group{
+    display:flex;
+    flex-direction:column;
+    gap:24px;
+  }
+  .personal-essence{
+    font-size:32px;
+    line-height:36px;
+    color:var(--text);
+  }
+  .personal-hobbies{
+    flex:none;
+    border:none;
+  }
+  .personal-hobbies .case-card-inner{padding:0;gap:0}
+  .personal-hobbies p{
+    font-size:20px;
+    line-height:24px;
+    color:var(--text);
+  }
+  .gallery{
+    display:flex;
+    gap:10px;
+    max-width:100%;
+  }
+  .gallery-item{
+    flex:1 1 0;
+    min-width:0;
+    aspect-ratio:367/512;
+    border-radius:16px;
+    overflow:hidden;
+    background:var(--card);
+  }
+  .gallery-item img{
+    width:100%;height:100%;
+    object-fit:cover;
+    display:block;
+  }
+
+  /* ---------- Footer ---------- */
+  footer{
+    background:var(--accent);
+  }
+  .footer-inner{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:40px;
+    padding:48px 0;
+  }
+  .footer-heading{
+    font-family:'Manrope','Inter',sans-serif;
+    font-size:50px;
+    font-weight:700;
+    line-height:60px;
+    letter-spacing:-1px;
+    color:var(--dark);
+  }
+  .footer-contacts{
+    display:flex;
+    gap:50px;
+    flex-wrap:wrap;
+  }
+  .contact{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    color:var(--dark);
+    font-size:20px;
+    line-height:24px;
+  }
+  .contact svg{
+    width:24px;height:24px;
+    fill:var(--dark);
+    flex:0 0 auto;
+  }
+
+  /* ---------- ≤1279: container padding ---------- */
+  @media (max-width: 1279px){
+    .container{padding:0 24px}
+    .divider{width:auto;margin:0 24px;max-width:none}
+  }
+
+  /* ---------- Mobile ---------- */
+  @media (max-width: 767px){
+    .header{padding:32px 24px 40px}
+    section{padding:40px 24px}
+
+    .hero{flex-direction:column;gap:24px}
+    .hero-intro{padding-top:0;gap:24px}
+    .hero-heading-group{gap:16px}
+    h1{font-size:36px;line-height:40px;letter-spacing:-0.72px}
+    .hero-subtitle{font-size:22px;line-height:30px}
+    .hero-lead{font-size:16px;line-height:24px}
+    .hero-photo{flex:none;align-self:center}
+    .hero-photo img{width:342px;height:420px;border-radius:16px}
+
+    .case{gap:24px}
+    .case-top{flex-direction:column;gap:24px}
+    .case-essence{order:0}
+    .case-logo{order:-1;margin-left:0}
+    .chip-foxford{height:40px}
+    .chip-practicum{height:40px}
+    .chip-lifehacker{height:40px}
+    .case-essence{font-size:22px;line-height:30px}
+    .case-body{flex-direction:column;gap:24px}
+    .case-card{padding:0}
+    .case-card-inner{padding:20px 16px;gap:12px}
+    .case-card h3{font-size:18px;line-height:24px;letter-spacing:-0.036px}
+    .case-card p{font-size:16px;line-height:24px}
+
+    .section-title{
+      font-size:30px;line-height:36px;
+      letter-spacing:-0.6px;
+      margin-bottom:24px;
+    }
+    .cards{gap:24px}
+    .cards-row{flex-direction:column;gap:24px}
+    .card{max-width:none;padding:0}
+    .card-inner{padding:20px 16px;gap:12px}
+    .card h3{font-size:18px;line-height:24px;letter-spacing:-0.036px}
+    .card ul{gap:8px}
+    .card li{font-size:16px;line-height:24px}
+
+    .cards-tags{gap:8px}
+    .tag{padding:8px 12px;font-size:14px;line-height:20px;letter-spacing:-0.028px}
+
+    .education-flex{flex-direction:column;gap:24px}
+    .education-text{max-width:none;font-size:16px;line-height:24px;gap:16px}
+    .certificates{flex:none}
+    .certificates img{width:100%}
+
+    .personal{gap:24px}
+    .personal-top{gap:24px}
+    .personal-heading-group{gap:24px}
+    .personal-essence{font-size:22px;line-height:30px}
+    .personal-hobbies p{font-size:16px;line-height:24px}
+    .personal-hobbies .case-card-inner{padding:0}
+    .gallery{flex-direction:column;gap:16px}
+    .gallery-item{width:100%;flex:none;aspect-ratio:342/477}
+
+    .footer-inner{flex-direction:column;align-items:stretch;gap:24px;padding:40px 24px 40px}
+    .footer-heading{font-size:30px;line-height:36px;letter-spacing:-0.6px}
+    .footer-contacts{gap:24px;flex-direction:column}
+    .contact{font-size:16px;line-height:24px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= Header ================= -->
+<div class="hero container header" id="hero">
+  <div class="hero-intro">
+    <div class="hero-heading-group">
+      <h1>Анастасия Подсевалова</h1>
+      <div class="hero-subtitle">Шеф-редактор с&nbsp;опытом 13+&nbsp;лет, из&nbsp;них 6+&nbsp;лет&nbsp;— в&nbsp;EdTech</div>
+    </div>
+    <div class="hero-lead">Управляю процессами, развиваю команду,&nbsp;разрабатываю ToV, поддерживаю консистентность коммуникаций на&nbsp;разных уровнях продукта</div>
+  </div>
+  <div class="hero-photo">
+    <img src="assets/portrait2.png" alt="Портрет — Анастасия Подсевалова">
+  </div>
+</div>
+<div class="divider"></div>
+
+<!-- ================= Cases ================= -->
+<section>
+  <div class="container case">
+    <div class="case-top">
+      <div class="case-logo"><img class="chip-foxford" src="assets/chip-foxford.png" alt="Foxford"></div>
+      <div class="case-essence">За 1&nbsp;год вырастила количество посетителей блога о&nbsp;семейном образовании с&nbsp;500&nbsp;до&nbsp;500&nbsp;000&nbsp;в&nbsp;месяц</div>
+    </div>
+    <div class="case-body">
+      <div class="case-card">
+        <div class="case-card-inner">
+          <h3>Проблема</h3>
+          <p>Онлайн-школа запустила новое направление&nbsp;— экстернат и&nbsp;домашнюю школу. Это&nbsp;направление было ещё&nbsp;не&nbsp;развито в&nbsp;России, а&nbsp;сама тематика довольно сильно стигматизирована. Одна часть аудитории не&nbsp;знала о&nbsp;семейном образовании, другая&nbsp;— опасалась этой формы обучения.</p>
+        </div>
+      </div>
+      <div class="case-card">
+        <div class="case-card-inner">
+          <h3>Решение</h3>
+          <p>Чтобы&nbsp;повысить знания о&nbsp;семейном образовании и&nbsp;доверие к&nbsp;нему, запустили блог. Я&nbsp;собрала команду из&nbsp;6&nbsp;авторов, составила ToV и&nbsp;редполитику с&nbsp;правилами по&nbsp;SEO-оптимизации статей, разработала рубрики. За&nbsp;год выпустили более 1&nbsp;200&nbsp;материалов и&nbsp;вырастили органический трафик в&nbsp;1&nbsp;000&nbsp;раз.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<section>
+  <div class="container case">
+    <div class="case-top">
+      <div class="case-logo"><img class="chip-practicum" src="assets/chip-practicum.png" alt="Яндекс Практикум"></div>
+      <div class="case-essence">Сократила SLA продакшна лендингов для&nbsp;онлайн-курсов на&nbsp;33%</div>
+    </div>
+    <div class="case-body">
+      <div class="case-card">
+        <div class="case-card-inner">
+          <h3>Проблема</h3>
+          <p>Бизнес хотел сократить TTM новых курсов. Одним из&nbsp;наиболее длительных этапов производства была подготовка посадочных страниц. Сборка каждого лендинга занимала до&nbsp;3&nbsp;недель. Это&nbsp;не&nbsp;позволяло поддерживать нужный бизнесу темп запуска продуктов.</p>
+        </div>
+      </div>
+      <div class="case-card">
+        <div class="case-card-inner">
+          <h3>Решение</h3>
+          <p>Я&nbsp;проанализировала процесс производства. Нашла и&nbsp;исключила legacy-этапы. Запараллелила этапы дизайна и&nbsp;редактуры, тестирования и&nbsp;корректуры. Подготовила гайды для&nbsp;стейкхолдеров и&nbsp;команды. Благодаря этому сборка лендинга стала занимать 10&nbsp;рабочих дней вместо 15.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<section>
+  <div class="container case">
+    <div class="case-top">
+      <div class="case-logo"><img class="chip-practicum" src="assets/chip-practicum.png" alt="Яндекс Практикум"></div>
+      <div class="case-essence">Обеспечила бесперебойную работу в&nbsp;период оптимизации и&nbsp;сохранила качество на&nbsp;уровне 93%</div>
+    </div>
+    <div class="case-body">
+      <div class="case-card">
+        <div class="case-card-inner">
+          <h3>Проблема</h3>
+          <p>В&nbsp;компании произошла реорганизация: команда лендингов перешла из&nbsp;одного департамента в&nbsp;другой. Одновременно с&nbsp;этим нужно было провести оптимизацию команды с&nbsp;7&nbsp;до&nbsp;5&nbsp;человек. В&nbsp;этот период важно было, чтобы&nbsp;run-задачи продолжали выполняться в&nbsp;срок и&nbsp;в&nbsp;полном объёме.</p>
+        </div>
+      </div>
+      <div class="case-card">
+        <div class="case-card-inner">
+          <h3>Решение</h3>
+          <p>Я&nbsp;обеспечила прозрачные коммуникации: ретро, знакомства, 1×1. Без&nbsp;конфликтов попрощалась с&nbsp;2&nbsp;сотрудниками. Усилила контроль за&nbsp;нагрузкой. Команда продолжила показывать высокий перформанс: качество выполнения задач составило 93% (при&nbsp;~95% в&nbsp;прошлые периоды).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<section>
+  <div class="container case">
+    <div class="case-top">
+      <div class="case-logo"><img class="chip-practicum" src="assets/chip-practicum.png" alt="Яндекс Практикум"></div>
+      <div class="case-essence">Инициировала переход на новую инфраструктуру лендингов для&nbsp;более быстрой проверки гипотез</div>
+    </div>
+    <div class="case-body">
+      <div class="case-card">
+        <div class="case-card-inner">
+          <h3>Проблема</h3>
+          <p>Лендинги курсов собирались на&nbsp;внутренней платформе по&nbsp;шаблону с&nbsp;неэффективным CJM и&nbsp;устаревшим дизайном. Изменения внутри шаблона требовали ресурсов разработки, что&nbsp;ограничивало эксперименты в&nbsp;левой части воронки. Чтобы перейти на другую платформу, нужно было решение борда.</p>
+        </div>
+      </div>
+      <div class="case-card">
+        <div class="case-card-inner">
+          <h3>Решение</h3>
+          <p>Эскалировала проблему и&nbsp;разработала&nbsp;ТЗ. Вместе с&nbsp;командой спроектировала новый шаблон, который доказал эффективность в&nbsp;A/B-тесте. Лендинги перенесли с&nbsp;внутренней платформы в&nbsp;конструктор LPC. Время их&nbsp;сборки сократилось в&nbsp;3&nbsp;раза, и&nbsp;мы&nbsp;начали проверять гипотезы без&nbsp;разработки.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<section>
+  <div class="container case">
+    <div class="case-top">
+      <div class="case-logo"><img class="chip-practicum" src="assets/chip-practicum.png" alt="Яндекс Практикум"></div>
+      <div class="case-essence">Наладила работу с&nbsp;подрядчиками и&nbsp;освободила до&nbsp;20% ресурса core-команды</div>
+    </div>
+    <div class="case-body">
+      <div class="case-card">
+        <div class="case-card-inner">
+          <h3>Проблема</h3>
+          <p>После&nbsp;реорганизации заказчиков и&nbsp;проектов стало кратно больше. Внутри команды остались сотрудники уровня middle+ и&nbsp;senior, но&nbsp;значительную часть их&nbsp;времени съедала операционка. Нужно было высвободить ресурс для&nbsp;growth-инициатив.</p>
+        </div>
+      </div>
+      <div class="case-card">
+        <div class="case-card-inner">
+          <h3>Решение</h3>
+          <p>Подобрала исполнителей по&nbsp;договору&nbsp;оферты. Разработала систему вознаграждения. Провела онбординг. Наладила взаимодействие подрядчиков и&nbsp;стейкхолдеров. В&nbsp;результате core-команда сосредоточилась на&nbsp;фокусных задачах бизнеса.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<section>
+  <div class="container case">
+    <div class="case-top">
+      <div class="case-logo"><img class="chip-practicum" src="assets/chip-practicum.png" alt="Яндекс Практикум"></div>
+      <div class="case-essence">Наладила системную работу над growth-проектами и провела более 10 успешных A/B-экспериментов</div>
+    </div>
+    <div class="case-body">
+      <div class="case-card">
+        <div class="case-card-inner">
+          <h3>Проблема</h3>
+          <p>До&nbsp;2024&nbsp;года в&nbsp;компании не&nbsp;было системной работы с&nbsp;конверсией. Эксперименты в&nbsp;левой части воронки запускались разными командами, у&nbsp;каждой из&nbsp;которых был&nbsp;свой подход. Гипотезы часто дублировались, а&nbsp;результаты были противоречивыми.</p>
+        </div>
+      </div>
+      <div class="case-card">
+        <div class="case-card-inner">
+          <h3>Решение</h3>
+          <p>Вместе с&nbsp;бордом и&nbsp;PMM выработала единый подход к&nbsp;экспериментам: каждый квартал ставим цель по&nbsp;Bookings и&nbsp;собираем кросс-функциональную команду для&nbsp;генерации и&nbsp;проверки гипотез. В&nbsp;таком формате провели уже&nbsp;10+ успешных экспериментов.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="divider"></div>
+
+<section>
+  <div class="container case">
+    <div class="case-top">
+      <div class="case-logo"><img class="chip-lifehacker" src="assets/chip-lifehacker.png" alt="Lifehacker"></div>
+      <div class="case-essence">Вела 2&nbsp;рубрики в&nbsp;медиа, одну из&nbsp;них&nbsp;— с&nbsp;нуля</div>
+    </div>
+    <div class="case-body">
+      <div class="case-card">
+        <div class="case-card-inner">
+          <h3>Проблема</h3>
+          <p>Нужны были уникальные темы, которые позволили&nbsp;бы&nbsp;выделиться на&nbsp;фоне других изданий. Также&nbsp;стояла задача сформировать комьюнити читателей, интересующихся технологиями и&nbsp;бизнесом.</p>
+        </div>
+      </div>
+      <div class="case-card">
+        <div class="case-card-inner">
+          <h3>Решение</h3>
+          <p>Искала героев и&nbsp;проводила интервью для&nbsp;рубрики «Рабочие места» о&nbsp;профессиональной рутине известных людей Рунета. Придумала рубрику «Никаких оправданий» о&nbsp;людях с&nbsp;инвалидностью, добившихся успеха в&nbsp;бизнесе, спорте или&nbsp;творчестве.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Hard skills ================= -->
+<section class="bg-section">
+  <div class="container">
+    <div class="section-title">Мои сильные стороны</div>
+    <div class="cards">
+      <div class="cards-row">
+        <div class="card">
+          <div class="card-inner">
+            <h3>Редактура</h3>
+            <ul>
+              <li>Пишу тексты для&nbsp;интерфейсов: кнопки, ошибки, состояния, пуши, сценарии</li>
+              <li>Разрабатываю лендинги, пишу для&nbsp;них&nbsp;тексты</li>
+              <li>Упрощаю формулировки без&nbsp;потери смысла</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-inner">
+            <h3>Работа с продуктом</h3>
+            <ul>
+              <li>Подключаюсь на&nbsp;этапе Discovery</li>
+              <li>Участвую в&nbsp;разработке User Flow</li>
+              <li>Предлагаю изменения с&nbsp;учётом задач бизнеса и&nbsp;интересов пользователей</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-inner">
+            <h3>Исследования</h3>
+            <ul>
+              <li>Формулирую и&nbsp;приоритизирую гипотезы для&nbsp;тестов</li>
+              <li>Провожу UX-интервью</li>
+              <li>Улучшаю тексты по&nbsp;результатам исследований</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="cards-row">
+        <div class="card">
+          <div class="card-inner">
+            <h3>Шеф-редактура</h3>
+            <ul>
+              <li>Провожу аудит и&nbsp;ревью</li>
+              <li>Разрабатываю ToV продукта, редполитику, гайды</li>
+              <li>Поддерживаю консистентность коммуникаций</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-inner">
+            <h3>Команда</h3>
+            <ul>
+              <li>Работаю в&nbsp;продуктовых и&nbsp;кросс-функциональных командах</li>
+              <li>Нанимаю и&nbsp;развиваю специалистов</li>
+              <li>Работаю с&nbsp;мотивацией сотрудников</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-inner">
+            <h3>Проекты</h3>
+            <ul>
+              <li>Управляю бэклогом: декомпозирую и&nbsp;приоритизирую задачи</li>
+              <li>Распределяю ресурсы и&nbsp;составляю таймлайны</li>
+              <li>Управляю рисками и&nbsp;контролирую результаты</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Soft skills ================= -->
+<section>
+  <div class="container">
+    <div class="section-title">За что меня ценят</div>
+    <div class="cards">
+      <div class="cards-row">
+        <div class="card">
+          <div class="card-inner">
+            <h3>Коммуникации</h3>
+            <ul>
+              <li>Понятно и&nbsp;структурно доношу мысли&nbsp;— устно и&nbsp;письменно</li>
+              <li>Фасилитирую встречи, фиксирую договорённости</li>
+              <li>Умею давать и&nbsp;принимать обратную связь</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-inner">
+            <h3>Аргументация</h3>
+            <ul>
+              <li>Опираюсь на&nbsp;данные при&nbsp;принятии решений</li>
+              <li>Подробно объясняю их&nbsp;логику</li>
+              <li>Умею презентовать и&nbsp;защищать идеи</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-inner">
+            <h3>Самоходность</h3>
+            <ul>
+              <li>Работаю как&nbsp;с&nbsp;командой, так&nbsp;и&nbsp;автономно</li>
+              <li>Управляю нагрузкой и&nbsp;временем</li>
+              <li>Строго соблюдаю дедлайны</li>
+              <li>Проявляю инициативу</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Tools ================= -->
+<section class="bg-section">
+  <div class="container">
+    <div class="section-title">Инструменты и фреймворки</div>
+    <div class="cards-tags">
+      <span class="tag">Figma</span>
+      <span class="tag">Miro</span>
+      <span class="tag">Яндекс Трекер</span>
+      <span class="tag">Claude Code</span>
+      <span class="tag">GPT</span>
+      <span class="tag">JTBD</span>
+      <span class="tag">CJM</span>
+      <span class="tag">USM</span>
+      <span class="tag">User Scenario</span>
+      <span class="tag">User Persona</span>
+      <span class="tag">LPC</span>
+      <span class="tag">A/B-тесты</span>
+      <span class="tag">Agile</span>
+      <span class="tag">Waterfall</span>
+      <span class="tag">Матрица Эйзенхауэра</span>
+      <span class="tag">Performance review</span>
+      <span class="tag">Оценка 360</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Education ================= -->
+<section>
+  <div class="container">
+    <div class="section-title">Образование</div>
+    <div class="education-flex">
+      <div class="education-text">
+        <p>Курс «UX-редактор», Яндекс Практикум</p>
+        <p>Курс «UX-писатель», Нетология</p>
+        <p>Курс «Landing Page: построение эффективных посадочных страниц», Нетология</p>
+        <p>Курс «Фигма для редакторов», Stepik</p>
+        <p>Курс «Коммерческий копирайтинг: практика работы с текстом», Нетология</p>
+        <p>УлГУ, юриспруденция</p>
+      </div>
+      <div class="certificates">
+        <img src="assets/certificates2.png" alt="Сертификаты Stepik и Яндекс Практикума">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Personal ================= -->
+<section class="bg-section">
+  <div class="container">
+    <div class="personal">
+      <div class="personal-top">
+        <div class="personal-heading-group">
+          <div class="section-title">Личное</div>
+          <div class="personal-essence">Моя суперсила&nbsp;— открытость ума</div>
+        </div>
+        <div class="case-card personal-hobbies">
+          <div class="case-card-inner">
+            <p>Не&nbsp;боюсь пробовать новое и&nbsp;расширять кругозор. Новые цели&nbsp;подогревают мой&nbsp;интерес к&nbsp;жизни. Умею договариваться и&nbsp;слушать разные мнения. В&nbsp;свободное от&nbsp;работы время путешествую и&nbsp;играю в&nbsp;настолки с&nbsp;семьёй и&nbsp;друзьями.</p>
+          </div>
+        </div>
+      </div>
+      <div class="gallery">
+        <div class="gallery-item"><img src="assets/gallery-1.png" alt="Личное фото 1"></div>
+        <div class="gallery-item"><img src="assets/gallery-2.png" alt="Личное фото 2"></div>
+        <div class="gallery-item"><img src="assets/gallery-3.png" alt="Личное фото 3"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Footer ================= -->
+<footer>
+  <div class="container footer-inner">
+    <div class="footer-heading">Контакты</div>
+    <div class="footer-contacts">
+      <a class="contact" href="https://t.me/podsevalova_work" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M21.6 3.2L2.9 10.4c-1 .4-1 1.8.1 2.1l4.6 1.5 1.7 5.2c.3.9 1.4 1.1 2 .4l2.5-2.6 4.7 3.5c.8.6 1.9.1 2.1-.8l3.3-14.6c.2-1-.8-1.9-1.7-1.5zM8.9 13.9l8.9-5.5c.4-.2.8.3.4.6l-7.4 6.8c-.3.3-.5.7-.5 1.1l-.2 2.2c0 .1-.2.1-.2 0l-1-5.2z"/></svg>
+        @podsevalova_work
+      </a>
+      <a class="contact" href="mailto:ya@podsevalova.ru">
+        <svg viewBox="0 0 24 24"><path d="M2 4h20v16H2V4zm10 9L4 6.5v11h16v-11L12 13zm0-2.3L4.2 5.6h15.6L12 10.7z"/></svg>
+        ya@podsevalova.ru
+      </a>
+      <a class="contact" href="tel:+79378786193">
+        <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>
+        +7 (937) 878-61-93
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Убираем висячие предлоги и союзы: приклеиваем их к следующему слову неразрывным пробелом
+  (function () {
+    var WORDS = 'во|в|и|да|но|а|же|бы|ли|или|что|чтобы|как|если|когда|не|ни|нибо|о|об|от|до|из|из-за|к|ко|с|со|у|по|за|для|под|над|при|про|без|через|между|перед|после';
+    var RX = new RegExp('(^|[\\s("«])((' + WORDS + ')) +', 'gi');
+    function fix(str) {
+      return str.replace(RX, function (m, pre, word) {
+        return pre + word + ' ';
+      });
+    }
+    var SEL = 'p, li, h1, h2, h3, .case-essence, .hero-subtitle, .hero-lead, .section-title, .footer-heading, .tag, .personal-hobbies p';
+    document.querySelectorAll(SEL).forEach(function (node) {
+      var walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT, null),
+          texts = [], t;
+      while ((t = walker.nextNode())) texts.push(t);
+      texts.forEach(function (txt, i) {
+        if (!txt.data.trim()) return;
+        txt.data = fix(txt.data);
+        // неразрывные дефисы: word joiner U+2060 после дефиса
+        // в составных словах — запрещает перенос строки после дефиса
+        var NBH = /([0-9A-Za-zА-Яа-яЁё])-+([0-9A-Za-zА-Яа-яЁё])/g;
+        txt.data = txt.data.replace(NBH, '$1-⁠$2');
+        // предлог в самом конце узла — приклеиваем к нему начало следующего узла
+        var hangEnd = new RegExp('(?:^|\\s)(?:' + WORDS + ')$', 'i');
+        var next = texts[i + 1];
+        if (hangEnd.test(txt.data) && next && next.data.trim()) {
+          txt.data = txt.data.replace(/[ 	]+$/,'') + ' ';
+          next.data = next.data.replace(/^[ 	]+/, '');
+        }
+      });
+    });
+  })();
+</script>
+</body>
+</html>
